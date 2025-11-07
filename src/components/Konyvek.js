@@ -6,7 +6,7 @@ export default function Konyvek(props) {
     <div className="row">
         {
             props.KonyvLista.map((adat,index) => {
-                return <Konyv adat={adat} key={adat} index={index} kosarbafv={props.kosarbafv}/>
+                return <Konyv adat={adat} key={adat} index={index} />
             }
         )
         }

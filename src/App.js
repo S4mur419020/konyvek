@@ -1,17 +1,12 @@
 import './App.css';
-import {useState} from "react";
-import {KonyvLista} from "./adat";
+import { useContext } from "react";
+
 import Konyvek from './components/Konyvek';
 import Kosar from './components/Kosar';
+import { KosarContext } from './contexts/kosarContexts';
 
 function App() {
-  const [kosarLista,setkosarLista]=useState([])
-  function kosarba(adat){
-    console.log(adat)
-    const sl=[...kosarLista]
-    sl.push(KonyvLista[adat])
-    setkosarLista([...sl])
-  }
+  const {kosarLista,KonyvLista}=useContext(KosarContext)
   return (
     <div className="App">
       <header className="App-header">
@@ -21,7 +16,7 @@ function App() {
     <Kosar lista={kosarLista}/>
       </section>
       <article>
-        <Konyvek KonyvLista={KonyvLista} kosarbafv={kosarba}/>
+        <Konyvek KonyvLista={KonyvLista}/>
       </article>
     </div>
   );
